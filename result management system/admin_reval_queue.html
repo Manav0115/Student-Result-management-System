@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Handle Re-Evaluations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --admin-primary-color: #6f42c1; /* Purple */
+            --admin-secondary-color: #007bff; /* Blue */
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px; 
+            margin: auto;
+            overflow: hidden;
+        }
+        
+        /* Keyframe Animation for Content Load */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: var(--admin-primary-color);
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--admin-secondary-color);
+        }
+
+        .main-nav {
+            display: flex; 
+            align-items: center;
+            gap: 20px; 
+        }
+
+        .admin-display {
+            color: #fff;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .btn-logout {
+            background: var(--danger-color); 
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            text-decoration: none;
+            white-space: nowrap;
+            /* ANIMATION */
+            transition: all 0.3s ease; 
+        }
+        
+        .btn-logout:hover {
+            background-color: #c82333;
+            transform: scale(1.05); 
+        }
+        
+        /* 3. Main Content - Dashboard Layout */
+        .main-content {
+            min-height: 85vh;
+            padding: 0; 
+            display: flex;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            flex: 0 0 250px; 
+            background: var(--dark-color); 
+            color: #fff;
+            padding-top: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 60px; 
+            height: calc(100vh - 60px); 
+            overflow-y: auto;
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .sidebar-nav ul li a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: #ccc;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            /* ANIMATION */
+            transition: all 0.3s ease; 
+        }
+        
+        .sidebar-nav ul li a:hover,
+        .sidebar-nav ul li a.active {
+            background-color: #495057; 
+            color: #fff;
+            border-left-color: var(--admin-secondary-color);
+        }
+
+        /* Dashboard Main Area */
+        .dashboard-main {
+            flex-grow: 1;
+            padding: 30px;
+            background-color: var(--light-color);
+            /* ANIMATION: Fade in on load */
+            animation: fadeIn 0.8s ease-out; 
+        }
+        
+        .page-header {
+            color: var(--dark-color);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        /* Queue Box */
+        .queue-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+            margin-bottom: 30px;
+            transition: box-shadow 0.3s ease;
+            border-top: 5px solid var(--warning-color); /* Highlight the focus area */
+        }
+        
+        .queue-box:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .queue-box h3 {
+            color: var(--warning-color);
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Filter Form */
+        .filter-form {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-form input, .filter-form select, .filter-form button {
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            flex-grow: 1;
+        }
+
+        .btn-filter {
+            background: var(--admin-secondary-color);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease; 
+            white-space: nowrap;
+        }
+        
+        .btn-filter:hover {
+            background-color: #0056b3;
+            transform: scale(1.02);
+        }
+
+        /* Re-evaluation Table */
+        .reval-table-container {
+            overflow-x: auto;
+        }
+
+        .reval-table {
+            width: 100%;
+            min-width: 1000px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        
+        .reval-table th, .reval-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+            font-size: 0.9em;
+        }
+        
+        .reval-table th {
+            background-color: var(--dark-color);
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .reval-table tr {
+            transition: background-color 0.2s ease; 
+        }
+        
+        .reval-table tr:hover {
+            background-color: #fcfcfc;
+        }
+
+        .status-pending { color: orange; font-weight: 700; }
+        .status-approved { color: var(--success-color); font-weight: 700; }
+        .status-rejected { color: var(--danger-color); font-weight: 700; }
+        
+        /* Action Buttons */
+        .btn-process {
+            background-color: var(--admin-primary-color);
+            color: #fff;
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.2s;
+        }
+
+        .btn-approve {
+            background-color: var(--success-color);
+        }
+
+        .btn-reject {
+            background-color: var(--danger-color);
+        }
+
+        .btn-process:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+
+        /* 4. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* 5. Media Queries for Responsiveness */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column; 
+            }
+            .sidebar {
+                flex: 1 1 auto; 
+                height: auto; 
+                position: static;
+                padding: 0;
+            }
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                border-top: 3px solid var(--admin-secondary-color);
+            }
+            .filter-form {
+                flex-direction: column;
+            }
+            .filter-form input, .filter-form select, .filter-form button {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 10px;
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="admin_dashboard.html">SRMS - <span class="highlight">Admin Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <span class="admin-display">Logged in as: **Exam Cell Admin**</span>
+                <a href="admin_login.html" class="btn-logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-content">
+        
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin_dashboard.html">Dashboard</a></li>
+                    <li><a href="admin_manage_students.html">Manage Students</a></li>
+                    <li><a href="admin_result_entry.html">Result Entry (New)</a></li>
+                    <li><a href="admin_result_edit.html">Result Management (Edit)</a></li>
+                    <li><a href="admin_manage_courses.html">Manage Courses</a></li>
+                    <li><a href="admin_reval_queue.html" class="active">Handle Re-Evaluations</a></li>
+                    <li><a href="admin_reports.html">Generate Reports</a></li>
+                    <li><a href="admin_settings.html">System Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="dashboard-main">
+            
+            <h1 class="page-header">Re-Evaluation Request Queue</h1>
+            
+            <div class="queue-box">
+                <h3>Filter Requests</h3>
+                
+                <form class="filter-form">
+                    <input type="text" placeholder="Search by Roll Number or Name">
+                    <select>
+                        <option value="">Filter by Subject</option>
+                        <option>CS401 - Operating Systems</option>
+                        <option>MA402 - Discrete Mathematics</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="Pending">Status: Pending (Default)</option>
+                        <option value="Approved">Status: Approved</option>
+                        <option value="Rejected">Status: Rejected</option>
+                        <option value="All">Status: Show All</option>
+                    </select>
+                    <button type="submit" class="btn-filter">Apply Filter</button>
+                </form>
+            </div>
+            
+            <div class="queue-box">
+                <h3 style="color: var(--admin-primary-color);">Pending Requests (5 Items)</h3>
+                
+                <div class="reval-table-container">
+                    <table class="reval-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Roll Number</th>
+                                <th>Student Name</th>
+                                <th>Subject Code</th>
+                                <th>Original Marks</th>
+                                <th>Reason</th>
+                                <th>Date Requested</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="revalQueueBody">
+                            <tr id="request-1">
+                                <td>#202401</td>
+                                <td>U1002025</td>
+                                <td>John Doe</td>
+                                <td>CS401</td>
+                                <td>45/100</td>
+                                <td>"Discrepancy in section B total."</td>
+                                <td>2025-10-20</td>
+                                <td class="status-pending">Pending</td>
+                                <td>
+                                    <button class="btn-process btn-approve" onclick="updateStatus('request-1', 'Approved')">Approve</button>
+                                    <button class="btn-process btn-reject" onclick="updateStatus('request-1', 'Rejected')">Reject</button>
+                                </td>
+                            </tr>
+                            <tr id="request-2">
+                                <td>#202402</td>
+                                <td>U1003001</td>
+                                <td>Bob Johnson</td>
+                                <td>MA402</td>
+                                <td>38/100</td>
+                                <td>"Believe partial credit was missed."</td>
+                                <td>2025-10-21</td>
+                                <td class="status-pending">Pending</td>
+                                <td>
+                                    <button class="btn-process btn-approve" onclick="updateStatus('request-2', 'Approved')">Approve</button>
+                                    <button class="btn-process btn-reject" onclick="updateStatus('request-2', 'Rejected')">Reject</button>
+                                </td>
+                            </tr>
+                             <tr id="request-3">
+                                <td>#202403</td>
+                                <td>U1002028</td>
+                                <td>Emily Davis</td>
+                                <td>HS401</td>
+                                <td>60/100</td>
+                                <td>"Mark calculation error."</td>
+                                <td>2025-10-22</td>
+                                <td class="status-pending">Pending</td>
+                                <td>
+                                    <button class="btn-process btn-approve" onclick="updateStatus('request-3', 'Approved')">Approve</button>
+                                    <button class="btn-process btn-reject" onclick="updateStatus('request-3', 'Rejected')">Reject</button>
+                                </td>
+                            </tr>
+                            <tr id="request-4">
+                                <td>#202404</td>
+                                <td>U1002030</td>
+                                <td>Sarah Miller</td>
+                                <td>CS401</td>
+                                <td>52/100</td>
+                                <td>"Requesting re-totaling only."</td>
+                                <td>2025-10-22</td>
+                                <td class="status-pending">Pending</td>
+                                <td>
+                                    <button class="btn-process btn-approve" onclick="updateStatus('request-4', 'Approved')">Approve</button>
+                                    <button class="btn-process btn-reject" onclick="updateStatus('request-4', 'Rejected')">Reject</button>
+                                </td>
+                            </tr>
+                            <tr id="request-5">
+                                <td>#202405</td>
+                                <td>U1002031</td>
+                                <td>James Taylor</td>
+                                <td>EC305</td>
+                                <td>22/100</td>
+                                <td>"Unfair marking on Question 5."</td>
+                                <td>2025-10-23</td>
+                                <td class="status-pending">Pending</td>
+                                <td>
+                                    <button class="btn-process btn-approve" onclick="updateStatus('request-5', 'Approved')">Approve</button>
+                                    <button class="btn-process btn-reject" onclick="updateStatus('request-5', 'Rejected')">Reject</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 SRMS Admin Panel | Authorized Access Only</p>
+        </div>
+    </footer>
+    
+    <script>
+        function updateStatus(rowId, status) {
+            const row = document.getElementById(rowId);
+            const statusCell = row.querySelector('td:nth-child(8)');
+            const actionsCell = row.querySelector('td:nth-child(9)');
+            const studentName = row.querySelector('td:nth-child(3)').textContent;
+            
+            if (confirm(`Are you sure you want to ${status.toUpperCase()} the request for ${studentName}?`)) {
+                statusCell.textContent = status;
+                statusCell.className = `status-${status.toLowerCase()}`;
+                
+                // Clear action buttons to prevent further modification
+                actionsCell.innerHTML = `<span class="status-${status.toLowerCase()}">${status}</span>`;
+                
+                // Optional: Visually move to the bottom or remove from view if filtered
+                alert(`✅ Request for ${studentName} successfully marked as ${status}.`);
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Student Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --secondary-color: #28a745; /* Green */
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 5px 15px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        
+        /* Logout Button Style */
+        .btn-logout {
+            background: #dc3545; /* Red for emphasis */
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 20px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-bottom: none !important;
+            white-space: nowrap;
+        }
+        
+        .btn-logout:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        /* 3. Main Content - Dashboard Layout */
+        .main-content {
+            min-height: 80vh;
+            padding: 40px 0;
+            display: flex;
+            gap: 30px; /* Space between sidebar and main area */
+        }
+        
+        /* Sidebar Styling */
+        .sidebar {
+            flex: 0 0 250px; /* Fixed width sidebar */
+            background: #fff;
+            padding: 20px 0;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+            height: fit-content;
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .sidebar h3 {
+            padding: 0 20px 15px 20px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            color: var(--primary-color);
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .sidebar-nav ul li a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            transition: background-color 0.3s, color 0.3s;
+            font-weight: 500;
+        }
+        
+        .sidebar-nav ul li a:hover,
+        .sidebar-nav ul li a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-radius: 0 5px 5px 0;
+        }
+
+        /* Dashboard Main Area */
+        .dashboard-main {
+            flex-grow: 1;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(45deg, var(--primary-color), #0056b3);
+            color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .welcome-banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .welcome-banner p {
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+            border-top: 4px solid var(--secondary-color);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h4 {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 5px;
+            font-weight: 400;
+        }
+        
+        .card .value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .card.cgpa .value {
+            color: var(--secondary-color);
+        }
+        
+        /* Announcements Section */
+        .announcements {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .announcements h2 {
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        
+        .announcements ul {
+            list-style: none;
+        }
+        
+        .announcements ul li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 1rem;
+        }
+        
+        .announcements ul li:last-child {
+            border-bottom: none;
+        }
+
+        /* Back to Dashboard Link (Only used on sub-pages, but styled here) */
+        .btn-back-dashboard {
+            display: none; /* Hidden on the dashboard itself */
+        }
+
+
+        /* 4. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* 5. Media Queries for Responsiveness */
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column; /* Stack sidebar and main area */
+            }
+            .sidebar {
+                flex: 1 1 auto; /* Allow sidebar to take full width */
+                border-right: none;
+                border-bottom: 3px solid var(--primary-color);
+            }
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .sidebar-nav ul li a {
+                padding: 10px 15px;
+                border-radius: 5px;
+                margin: 5px;
+            }
+            .sidebar h3 {
+                text-align: center;
+            }
+            .info-cards {
+                grid-template-columns: 1fr 1fr; /* Reduce to 2 columns on tablets */
+            }
+        }
+        @media (max-width: 600px) {
+            .info-cards {
+                grid-template-columns: 1fr; /* Single column on phones */
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">SRMS - <span class="highlight">Result Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="index.html" class="btn-logout">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        
+        <aside class="sidebar">
+            <h3>Student Menu</h3>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="student_dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="view_results.html">View Detailed Results</a></li>
+                    <li><a href="transcript.html">Academic Transcript</a></li>
+                    <li><a href="re_evaluation.html">Re-Evaluation Request</a></li>
+                    <li><a href="student_profile.html">Student Profile</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="dashboard-main">
+            
+            <div class="welcome-banner">
+                <h1>Hello, John Doe!</h1>
+                <p>Welcome to your personalized Student Result Management System dashboard.</p>
+            </div>
+            
+            <div class="info-cards">
+                <div class="card cgpa">
+                    <h4>Cumulative CGPA</h4>
+                    <span class="value">8.75</span>
+                </div>
+                <div class="card">
+                    <h4>Current Semester</h4>
+                    <span class="value">5th</span>
+                </div>
+                <div class="card">
+                    <h4>Total Credits Earned</h4>
+                    <span class="value">105/160</span>
+                </div>
+                <div class="card">
+                    <h4>Active Backlogs</h4>
+                    <span class="value" style="color: #dc3545;">0</span>
+                </div>
+            </div>
+            
+            <div class="announcements">
+                <h2>Latest Semester (Sem 4) Overview</h2>
+                <p style="margin-bottom: 20px; color: var(--secondary-color); font-weight: 600;">Your Semester 4 result was declared on 15th October 2025.</p>
+                <div class="info-cards" style="margin-bottom: 0;">
+                    <div class="card" style="border-top-color: #ffc107;">
+                        <h4>Semester 4 SGPA</h4>
+                        <span class="value">8.92</span>
+                    </div>
+                    <div class="card" style="border-top-color: #17a2b8;">
+                        <h4>Total Marks</h4>
+                        <span class="value">490/600</span>
+                    </div>
+                    <div class="card" style="border-top-color: #20c997;">
+                        <h4>Result Status</h4>
+                        <span class="value">PASS</span>
+                    </div>
+                </div>
+                <a href="view_results.html" style="display: block; text-align: right; margin-top: 15px; color: var(--primary-color); text-decoration: none;">View Full Mark Sheet →</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About SRMS</a> | 
+                <a href="contact.html">Support</a> | 
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p>&copy; 2025 SRMS Project | Developed with ❤️ for College Submission</p>
+        </div>
+    </footer>
+
+</body>
+</html>

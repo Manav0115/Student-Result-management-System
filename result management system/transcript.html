@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Academic Transcript</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --secondary-color: #28a745; /* Green */
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 5px 15px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        
+        /* Logout Button Style */
+        .btn-logout {
+            background: #dc3545; 
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 20px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-bottom: none !important;
+            white-space: nowrap;
+        }
+        
+        /* 3. Main Content - Dashboard Layout */
+        .main-content {
+            min-height: 80vh;
+            padding: 40px 0;
+            display: flex;
+            gap: 30px; 
+        }
+        
+        /* Sidebar Styling */
+        .sidebar {
+            flex: 0 0 250px; 
+            background: #fff;
+            padding: 20px 0;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+            height: fit-content;
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .sidebar h3 {
+            padding: 0 20px 15px 20px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            color: var(--primary-color);
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .sidebar-nav ul li a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            transition: background-color 0.3s, color 0.3s;
+            font-weight: 500;
+        }
+        
+        .sidebar-nav ul li a:hover,
+        .sidebar-nav ul li a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-radius: 0 5px 5px 0;
+        }
+
+        /* Dashboard Main Area */
+        .dashboard-main {
+            flex-grow: 1;
+        }
+        
+        /* Back to Dashboard Link */
+        .btn-back-dashboard {
+            display: inline-block;
+            background: #6c757d; 
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 25px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-back-dashboard:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .page-header {
+            color: var(--dark-color);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Transcript Specific Styles (Professional Document Look) */
+        .transcript-document {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .transcript-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px double var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        .transcript-header h2 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        
+        .info-item strong {
+            display: inline-block;
+            min-width: 120px;
+            color: var(--primary-color);
+        }
+
+        .semester-results {
+            margin-bottom: 40px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        .semester-results h4 {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 10px 15px;
+            margin: 0;
+            border-radius: 5px 5px 0 0;
+            font-size: 1.2rem;
+        }
+
+        .transcript-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .transcript-table th, .transcript-table td {
+            padding: 10px 15px;
+            border: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+        
+        .transcript-table th {
+            background-color: #f2f2f2;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .semester-summary {
+            background-color: #e9ecef;
+            font-weight: 700;
+            text-align: right;
+            padding: 10px 15px;
+            border-top: 2px solid #ccc;
+        }
+        
+        .overall-summary {
+            padding: 20px;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            font-weight: 700;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        /* Print Button */
+        .print-actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .btn-print {
+            background: #17a2b8; /* Cyan/Info color for print */
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-print:hover {
+            background-color: #138496;
+        }
+
+        /* 4. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* 5. Media Queries for Responsiveness */
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column; 
+            }
+            .sidebar {
+                flex: 1 1 auto; 
+                border-right: none;
+                border-bottom: 3px solid var(--primary-color);
+            }
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .student-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print Media Query */
+        @media print {
+            .main-header, .sidebar, .btn-back-dashboard, .print-actions, .main-footer {
+                display: none; /* Hide non-essential elements for clean printout */
+            }
+            .main-content {
+                padding: 0;
+                display: block;
+            }
+            .transcript-document {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 0;
+            }
+            .transcript-table th, .transcript-table td, .semester-summary {
+                border-color: #000 !important; /* Force black borders for printing */
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">SRMS - <span class="highlight">Result Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="index.html" class="btn-logout">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        
+        <aside class="sidebar">
+            <h3>Student Menu</h3>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="student_dashboard.html">Dashboard</a></li>
+                    <li><a href="view_results.html">View Detailed Results</a></li>
+                    <li><a href="transcript.html" class="active">Academic Transcript</a></li>
+                    <li><a href="re_evaluation.html">Re-Evaluation Request</a></li>
+                    <li><a href="student_profile.html">Student Profile</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="dashboard-main">
+            
+            <a href="student_dashboard.html" class="btn-back-dashboard">← Back to Dashboard</a>
+            
+            <h1 class="page-header">Official Academic Transcript</h1>
+            
+            <div class="transcript-document">
+                
+                <div class="transcript-header">
+                    <p style="margin-bottom: 5px;">[SRMS UNIVERSITY LOGO IMAGE]</p>
+                    <h2>STATEMENT OF GRADES & CUMULATIVE ACADEMIC RECORD</h2>
+                    <p>Generated on: 6th November 2025</p>
+                </div>
+                
+                <div class="student-info">
+                    <div class="info-item"><strong>Name:</strong> John Doe</div>
+                    <div class="info-item"><strong>Program:</strong> B.Tech (Computer Science)</div>
+                    <div class="info-item"><strong>Roll Number:</strong> U1002025</div>
+                    <div class="info-item"><strong>Date of Admission:</strong> August 2023</div>
+                </div>
+
+                <div class="semester-results">
+                    <h4>Semester I - Fall 2023</h4>
+                    <table class="transcript-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">Code</th>
+                                <th style="width: 50%;">Subject Name</th>
+                                <th>Credits</th>
+                                <th>Grade</th>
+                                <th>Grade Point (GP)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>MA101</td><td>Calculus and Linear Algebra</td><td>4</td><td>A+</td><td>9</td></tr>
+                            <tr><td>CS101</td><td>Introduction to Programming</td><td>4</td><td>O</td><td>10</td></tr>
+                            <tr><td>PH101</td><td>Engineering Physics</td><td>3</td><td>A</td><td>8</td></tr>
+                            <tr><td>EC101</td><td>Basic Electronics</td><td>3</td><td>A+</td><td>9</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="semester-summary">
+                        Semester I Summary: Total Credits: 14 | SGPA: 9.14
+                    </div>
+                </div>
+                
+                <div class="semester-results">
+                    <h4>Semester II - Spring 2024</h4>
+                    <table class="transcript-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">Code</th>
+                                <th style="width: 50%;">Subject Name</th>
+                                <th>Credits</th>
+                                <th>Grade</th>
+                                <th>Grade Point (GP)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>CS202</td><td>Data Structures & Algorithms</td><td>4</td><td>O</td><td>10</td></tr>
+                            <tr><td>HS201</td><td>Communication Skills</td><td>2</td><td>A+</td><td>9</td></tr>
+                            <tr><td>MA202</td><td>Probability and Statistics</td><td>3</td><td>A</td><td>8</td></tr>
+                            <tr><td>CY201</td><td>Engineering Chemistry</td><td>3</td><td>B+</td><td>7</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="semester-summary">
+                        Semester II Summary: Total Credits: 12 | SGPA: 8.75
+                    </div>
+                </div>
+                
+                <div class="overall-summary">
+                    CUMULATIVE ACADEMIC PERFORMANCE: Total Credits Earned: 26 | **CGPA: 8.96** (Based on 2 Semesters)
+                </div>
+
+                <div class="print-actions">
+                    <button class="btn-print" onclick="window.print()">🖨️ Print Official Transcript</button>
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #6c757d;">(Note: This digital copy is for reference. Official transcripts must be requested from the administration office.)</p>
+                </div>
+                
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About SRMS</a> | 
+                <a href="contact.html">Support</a> | 
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p>&copy; 2025 SRMS Project | Developed with ❤️ for College Submission</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

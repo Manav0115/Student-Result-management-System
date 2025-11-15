@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Official Student Result Management Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --secondary-color: #28a745; /* Green */
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center; /* Align buttons vertically */
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 5px 15px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+
+        .main-nav ul li a:hover,
+        .main-nav ul li .active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* Styling for the new Login/Register buttons */
+        .btn-auth {
+            background: var(--secondary-color);
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-bottom: none !important;
+            white-space: nowrap; /* Prevent breaking Login/Register */
+        }
+
+        .btn-auth:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        .btn-admin {
+            background: var(--primary-color);
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-bottom: none !important;
+        }
+
+        .btn-admin:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* 3. Hero Section (Image and Overlay) */
+        .hero-section {
+            height: 70vh; /* Viewport height */
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-image-placeholder {
+            /* Example dynamic image and dark overlay */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('https://picsum.photos/1200/800?random=1'); 
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* 4. Main Content and Search Card */
+        .main-content {
+            padding: 60px 0;
+        }
+
+        .search-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .result-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+            transform: translateY(-50px); /* Lift the card slightly into the hero section */
+            transition: all 0.5s ease-out;
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        .result-card:hover {
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header h2 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .result-form input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .result-form input[type="text"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            outline: none;
+        }
+
+        .btn-submit {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        .message-area {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* 5. Info Block (Secondary Content) */
+        .info-block {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* New: FAQ Section Styling */
+        .faq-section {
+            background-color: #f1f1f1;
+            padding: 80px 0;
+            margin-top: 40px;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: var(--dark-color);
+        }
+
+        .faq-item {
+            background: #fff;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+        }
+
+        .faq-question {
+            padding: 18px 25px;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            cursor: pointer;
+            font-weight: 600;
+            border-left: 4px solid var(--secondary-color);
+            transition: background-color 0.3s;
+        }
+
+        .faq-question:hover {
+            background-color: #e9ecef;
+        }
+
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+            background-color: #fff;
+        }
+        
+        .faq-answer p {
+            padding: 15px 0;
+            margin: 0;
+        }
+        
+        /* JavaScript will toggle this class */
+        .faq-answer.open {
+            max-height: 200px; /* Adjust based on content size */
+            padding-bottom: 20px;
+        }
+
+
+        /* 6. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* 7. Advanced CSS: Animations & Effects */
+        .animate-in {
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-up {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideUp 0.8s forwards;
+            animation-delay: 0.8s; /* Start after hero animation */
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(-50px); } /* End position defined in .result-card */
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: #fff !important;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e7e34;
+            transform: scale(1.05);
+        }
+        
+        /* 8. Media Queries for Responsiveness */
+        @media (max-width: 900px) {
+            .search-wrapper {
+                grid-template-columns: 1fr; /* Stack columns on smaller screens */
+            }
+            
+            .result-card {
+                transform: translateY(0); /* Remove lift effect */
+            }
+
+            .animate-up {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+
+            .main-nav ul {
+                display: none; /* Simple mobile nav hiding for now */
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .main-header {
+                box-shadow: none;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+   <header class="main-header">
+    <div class="container header-content">
+        <div class="logo">
+            <a href="index.html">SRMS - <span class="highlight">Result Portal</span></a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="student_login.html" class="btn-auth">Student Login</a></li>
+                <li><a href="admin_login.html" class="btn btn-admin">Admin Login</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <section class="hero-section">
+        <div class="hero-image-placeholder">
+            
+
+
+
+        </div>
+        <div class="hero-overlay">
+            <div class="container hero-content">
+                <h1 class="animate-in">Welcome to the Official Result Portal</h1>
+                <p class="subtitle animate-in delay-1">Quickly access your academic results and performance data securely.</p>
+                <a href="#result-section" class="btn btn-primary animate-in delay-2 smooth-scroll">Check Result Now</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content" id="result-section">
+        <div class="container search-wrapper">
+            <section class="result-card shadow-lg animate-up">
+                <div class="card-header">
+                    <h2>Check Your Result</h2>
+                </div>
+                
+                <form id="resultForm" class="result-form">
+                    <div class="form-group">
+                        <label for="rollNumber">Enter Your University Roll Number:</label>
+                        <input type="text" id="rollNumber" placeholder="e.g., U1002025" required>
+                    </div>
+                    <button type="submit" id="getResultBtn" class="btn btn-submit">
+                        <span class="btn-text">View Result</span> 
+                        <span class="loader hidden"></span>
+                    </button>
+                </form>
+
+                <div id="messageArea" class="message-area" aria-live="polite"></div>
+            </section>
+
+            <section class="info-block">
+                <div class="info-box">
+                    <h3>Important Notice</h3>
+                    <p>Results displayed here are provisional. For any discrepancies, please contact the Examination Controller's office within 7 days of publication.</p>
+                </div>
+                <div class="info-box">
+                    <h3>Grading System</h3>
+                    <p>We follow a 10-point grading system (O, A+, A, B+, B...). Details on grade calculation are available on the About Us page.</p>
+                </div>
+                <div class="info-box">
+                    <h3>System Security</h3>
+                    <p>Your data security is our priority. Your results are accessed through a secure portal using a unique Roll Number identifier. Please use the Login/Register options for personalized services.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <section class="faq-section">
+        <div class="container">
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleAnswer(this)">How often are results updated?</div>
+                <div class="faq-answer">
+                    <p>Results are typically updated within 48 hours of the official announcement by the Controller of Examinations. We strive for immediate reflection once the data is verified and released by the academic department.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleAnswer(this)">What should I do if my result is marked 'Absent' or 'Pending'?</div>
+                <div class="faq-answer">
+                    <p>If your result shows any discrepancies like 'Absent' or 'Pending,' please immediately submit an application to the administrative block or contact the Exam Support section through the Contact Us page, providing your Roll Number and course details.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleAnswer(this)">Is the printed result considered final?</div>
+                <div class="faq-answer">
+                    <p>The online result is provisional. The final, legally valid mark sheet will be issued by the college administration on the designated date. Please collect the physical mark sheet from the administrative office.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleAnswer(this)">How do I register or log in to the student portal?</div>
+                <div class="faq-answer">
+                    <p>You can use the **Login** and **Register** links in the header. New students must use the **Register** option and provide their enrollment details. Registered students can log in to view historical results, academic transcripts, and personalized notifications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About SRMS</a> | 
+                <a href="contact.html">Support</a> | 
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p>&copy; 2025 SRMS Project | Developed with ❤️ for College Submission</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <script>
+       
+        function toggleAnswer(questionElement) {
+            const answer = questionElement.nextElementSibling;
+            if (answer.classList.contains('open')) {
+                answer.classList.remove('open');
+                answer.style.maxHeight = null;
+            } else {
+                // Close all other open answers
+                document.querySelectorAll('.faq-answer.open').forEach(item => {
+                    item.classList.remove('open');
+                    item.style.maxHeight = null;
+                });
+                
+                // Open the clicked answer
+                answer.classList.add('open');
+                // Set max-height to scroll height to enable smooth transition
+                answer.style.maxHeight = answer.scrollHeight + "px";
+            }
+        }
+    </script>
+
+</body>
+</html>

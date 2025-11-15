@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Result Entry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --admin-primary-color: #6f42c1; /* Purple */
+            --admin-secondary-color: #007bff; /* Blue */
+            --success-color: #28a745;
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px; 
+            margin: auto;
+            overflow: hidden;
+        }
+        
+        /* Keyframe Animation for Content Load */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: var(--admin-primary-color);
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--admin-secondary-color);
+        }
+
+        .main-nav {
+            display: flex; 
+            align-items: center;
+            gap: 20px; 
+        }
+
+        .admin-display {
+            color: #fff;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .btn-logout {
+            background: #dc3545; 
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            text-decoration: none;
+            white-space: nowrap;
+            /* ANIMATION */
+            transition: all 0.3s ease; 
+        }
+        
+        .btn-logout:hover {
+            background-color: #c82333;
+            transform: scale(1.05); 
+        }
+        
+        /* 3. Main Content - Dashboard Layout */
+        .main-content {
+            min-height: 85vh;
+            padding: 0; 
+            display: flex;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            flex: 0 0 250px; 
+            background: var(--dark-color); 
+            color: #fff;
+            padding-top: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 60px; 
+            height: calc(100vh - 60px); 
+            overflow-y: auto;
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .sidebar-nav ul li a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: #ccc;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            /* ANIMATION */
+            transition: all 0.3s ease; 
+        }
+        
+        .sidebar-nav ul li a:hover,
+        .sidebar-nav ul li a.active {
+            background-color: #495057; 
+            color: #fff;
+            border-left-color: var(--admin-secondary-color);
+        }
+
+        /* Dashboard Main Area */
+        .dashboard-main {
+            flex-grow: 1;
+            padding: 30px;
+            background-color: var(--light-color);
+            /* ANIMATION: Fade in on load */
+            animation: fadeIn 0.8s ease-out; 
+        }
+        
+        .page-header {
+            color: var(--dark-color);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        /* Selection and Form Box */
+        .entry-selection-box, .marks-entry-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+            margin-bottom: 30px;
+            /* ANIMATION: Hover depth effect */
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .entry-selection-box:hover, .marks-entry-box:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .entry-selection-box h3 {
+            color: var(--admin-primary-color);
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 10px;
+        }
+
+        .select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: flex-end;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            /* ANIMATION: Focus feedback */
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group select:focus, .form-group input:focus {
+            border-color: var(--admin-secondary-color);
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+            outline: none;
+        }
+
+        .btn-fetch {
+            background: var(--admin-secondary-color);
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            height: 44px; /* Align with select fields */
+            /* ANIMATION */
+            transition: all 0.3s ease; 
+        }
+        
+        .btn-fetch:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+        
+        /* Marks Entry Table */
+        #marksEntryGrid {
+            margin-top: 20px;
+            overflow-x: auto; /* Enable horizontal scroll for wide tables */
+        }
+        
+        .marks-table {
+            width: 100%;
+            min-width: 700px; /* Ensure table is wide enough */
+            border-collapse: collapse;
+            text-align: left;
+        }
+        
+        .marks-table th, .marks-table td {
+            padding: 12px 10px;
+            border: 1px solid #ddd;
+            font-size: 0.95em;
+        }
+        
+        .marks-table th {
+            background-color: var(--admin-primary-color);
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .marks-table td input[type="number"] {
+            width: 90%;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+            /* ANIMATION: Focus on mark entry */
+            transition: border-color 0.3s;
+        }
+        
+        .marks-table td input[type="number"]:focus {
+            border-color: var(--success-color);
+            box-shadow: 0 0 3px rgba(40, 167, 69, 0.5);
+        }
+
+        .marks-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .marks-table tr {
+            /* ANIMATION: Subtle highlight on hover */
+            transition: background-color 0.2s ease; 
+        }
+        
+        .marks-table tr:hover {
+            background-color: #f0f0ff; /* Light blue/purple tint */
+        }
+
+        .btn-publish {
+            background: var(--success-color);
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 20px;
+            width: 100%;
+            /* ANIMATION */
+            transition: all 0.3s ease;
+        }
+        
+        .btn-publish:hover {
+            background-color: #1e7e34;
+            transform: scale(1.01);
+        }
+
+        /* 4. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* 5. Media Queries for Responsiveness */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column; 
+            }
+            .sidebar {
+                flex: 1 1 auto; 
+                height: auto; 
+                position: static;
+                padding: 0;
+            }
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                border-top: 3px solid var(--admin-secondary-color);
+            }
+            .select-grid {
+                grid-template-columns: 1fr;
+            }
+            .btn-fetch {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 10px;
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="admin_dashboard.html">SRMS - <span class="highlight">Admin Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <span class="admin-display">Logged in as: **Exam Cell Admin**</span>
+                <a href="admin_login.html" class="btn-logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-content">
+        
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin_dashboard.html">Dashboard</a></li>
+                    <li><a href="admin_manage_students.html">Manage Students</a></li>
+                    <li><a href="admin_result_entry.html" class="active">Result Entry (New)</a></li>
+                    <li><a href="admin_result_edit.html">Result Management (Edit)</a></li>
+                    <li><a href="admin_manage_courses.html">Manage Courses</a></li>
+                    <li><a href="admin_reval_queue.html">Handle Re-Evaluations</a></li>
+                    <li><a href="admin_reports.html">Generate Reports</a></li>
+                    <li><a href="admin_settings.html">System Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="dashboard-main">
+            
+            <h1 class="page-header">New Result Data Entry</h1>
+            
+            <div class="entry-selection-box">
+                <h3>1. Select Course and Exam Details</h3>
+                
+                <form id="resultSelectionForm">
+                    <div class="select-grid">
+                        <div class="form-group">
+                            <label for="program">Program / Branch</label>
+                            <select id="program" required>
+                                <option value="">Select Program</option>
+                                <option value="CSE">B.Tech (Computer Science)</option>
+                                <option value="ECE">B.Tech (Electronics & Comm.)</option>
+                                <option value="BCA">BCA (Bachelor of Computer Apps)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester">Semester</label>
+                            <select id="semester" required>
+                                <option value="">Select Semester</option>
+                                <option value="4">4th Semester</option>
+                                <option value="3">3rd Semester</option>
+                                <option value="2">2nd Semester</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject Code (Course)</label>
+                            <select id="subject" required>
+                                <option value="">Select Subject</option>
+                                <option value="CS401">CS401 - Operating Systems</option>
+                                <option value="MA402">MA402 - Discrete Mathematics</option>
+                                <option value="HS401">HS401 - Professional Ethics</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button type="button" class="btn-fetch" onclick="fetchStudents()">Fetch Student List</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="marks-entry-box" id="marksEntryBox" style="display:none;">
+                <h3>2. Enter Marks for Selected Subject</h3>
+                
+                <p style="margin-bottom: 15px; font-weight: 500;">
+                    Subject: <span style="color: var(--success-color);">CS401 - Operating Systems</span> | Max Total Marks: 150 (Internal: 50, External: 100)
+                </p>
+
+                <form id="marksEntryForm">
+                    <div id="marksEntryGrid">
+                        </div>
+                    
+                    <button type="submit" class="btn-publish">💾 Save & Publish Results</button>
+                </form>
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 SRMS Admin Panel | Authorized Access Only</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simulate data structure
+        const students = [
+            { roll: 'U1002025', name: 'John Doe', marks: { internal: 40, external: 60 } },
+            { roll: 'U1002026', name: 'Alice Smith', marks: { internal: 35, external: 55 } },
+            { roll: 'U1002027', name: 'Michael Brown', marks: { internal: 45, external: 65 } },
+            { roll: 'U1002028', name: 'Emily Davis', marks: { internal: 38, external: 58 } },
+            { roll: 'U1002029', name: 'David Wilson', marks: { internal: 42, external: 62 } },
+            { roll: 'U1002030', name: 'Sarah Miller', marks: { internal: 48, external: 90 } },
+            { roll: 'U1002031', name: 'James Taylor', marks: { internal: 30, external: 40 } },
+        ];
+
+        function fetchStudents() {
+            const program = document.getElementById('program').value;
+            const semester = document.getElementById('semester').value;
+            const subject = document.getElementById('subject').value;
+            const marksEntryGrid = document.getElementById('marksEntryGrid');
+            const marksEntryBox = document.getElementById('marksEntryBox');
+
+            if (!program || !semester || !subject) {
+                alert("Please select Program, Semester, and Subject.");
+                return;
+            }
+
+            // Simulate fetching students and generating the table
+            let tableHTML = `
+                <table class="marks-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">Roll Number</th>
+                            <th style="width: 35%;">Student Name</th>
+                            <th style="width: 15%;">Internal Marks (Max 50)</th>
+                            <th style="width: 15%;">External Marks (Max 100)</th>
+                            <th style="width: 20%;">Total Marks (Calculated)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            students.forEach((student, index) => {
+                tableHTML += `
+                    <tr>
+                        <td>${student.roll}</td>
+                        <td>${student.name}</td>
+                        <td><input type="number" name="internal_${student.roll}" min="0" max="50" placeholder="0-50" required value="${student.marks.internal}"></td>
+                        <td><input type="number" name="external_${student.roll}" min="0" max="100" placeholder="0-100" required value="${student.marks.external}"></td>
+                        <td id="total_${student.roll}" style="font-weight: 600;">${student.marks.internal + student.marks.external} / 150</td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+
+            marksEntryGrid.innerHTML = tableHTML;
+            marksEntryBox.style.display = 'block'; // Show the entry box
+
+            // Attach event listeners to marks inputs for real-time total calculation
+            document.querySelectorAll('.marks-table input[type="number"]').forEach(input => {
+                input.addEventListener('input', calculateTotal);
+            });
+        }
+        
+        function calculateTotal(event) {
+            const input = event.target;
+            const roll = input.name.split('_')[1];
+            const internalInput = document.querySelector(`input[name="internal_${roll}"]`);
+            const externalInput = document.querySelector(`input[name="external_${roll}"]`);
+            const totalCell = document.getElementById(`total_${roll}`);
+            
+            const internal = parseInt(internalInput.value) || 0;
+            const external = parseInt(externalInput.value) || 0;
+            
+            totalCell.textContent = `${internal + external} / 150`;
+        }
+
+        document.getElementById('marksEntryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real system, this would send data to the server
+            const confirmation = confirm("Are you sure you want to SAVE and PUBLISH these results? This action is generally irreversible.");
+            
+            if (confirmation) {
+                alert("✅ Results for the selected subject have been successfully saved and published!");
+                document.getElementById('marksEntryBox').style.display = 'none';
+                document.getElementById('resultSelectionForm').reset();
+            }
+        });
+    </script>
+
+</body>
+</html>

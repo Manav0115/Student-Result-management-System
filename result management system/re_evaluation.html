@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Re-Evaluation Request</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --secondary-color: #28a745; /* Green */
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 5px 15px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        
+        /* Logout Button Style */
+        .btn-logout {
+            background: #dc3545; 
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 20px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-bottom: none !important;
+            white-space: nowrap;
+        }
+        
+        /* 3. Main Content - Dashboard Layout */
+        .main-content {
+            min-height: 80vh;
+            padding: 40px 0;
+            display: flex;
+            gap: 30px; 
+        }
+        
+        /* Sidebar Styling */
+        .sidebar {
+            flex: 0 0 250px; 
+            background: #fff;
+            padding: 20px 0;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+            height: fit-content;
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .sidebar h3 {
+            padding: 0 20px 15px 20px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            color: var(--primary-color);
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .sidebar-nav ul li a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            transition: background-color 0.3s, color 0.3s;
+            font-weight: 500;
+        }
+        
+        .sidebar-nav ul li a:hover,
+        .sidebar-nav ul li a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-radius: 0 5px 5px 0;
+        }
+
+        /* Dashboard Main Area */
+        .dashboard-main {
+            flex-grow: 1;
+        }
+        
+        /* Back to Dashboard Link */
+        .btn-back-dashboard {
+            display: inline-block;
+            background: #6c757d; 
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 25px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-back-dashboard:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .page-header {
+            color: var(--dark-color);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Re-Evaluation Form Styles */
+        .reval-container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .reval-container h2 {
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+
+        .instruction-box {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+        
+        .instruction-box strong {
+            color: #664d03;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #f0ad4e; /* Warning color for re-evaluation */
+            box-shadow: 0 0 5px rgba(240, 173, 78, 0.5);
+            outline: none;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .btn-submit {
+            background: #f0ad4e; /* Warning color for re-evaluation */
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn-submit:hover {
+            background-color: #ec971f;
+            transform: translateY(-2px);
+        }
+        
+        /* 4. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* 5. Media Queries for Responsiveness */
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column; 
+            }
+            .sidebar {
+                flex: 1 1 auto; 
+                border-right: none;
+                border-bottom: 3px solid var(--primary-color);
+            }
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">SRMS - <span class="highlight">Result Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="index.html" class="btn-logout">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        
+        <aside class="sidebar">
+            <h3>Student Menu</h3>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="student_dashboard.html">Dashboard</a></li>
+                    <li><a href="view_results.html">View Detailed Results</a></li>
+                    <li><a href="transcript.html">Academic Transcript</a></li>
+                    <li><a href="re_evaluation.html" class="active">Re-Evaluation Request</a></li>
+                    <li><a href="student_profile.html">Student Profile</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="dashboard-main">
+            
+            <a href="student_dashboard.html" class="btn-back-dashboard">← Back to Dashboard</a>
+            
+            <h1 class="page-header">Result Re-Evaluation Request</h1>
+            
+            <div class="reval-container">
+                
+                <div class="instruction-box">
+                    <p><strong>Important:</strong> Re-evaluation requests must be submitted within <strong>15 days</strong> of the result declaration. A non-refundable processing fee of ₹500 per subject applies (payment is simulated for this demo).</p>
+                </div>
+
+                <form id="reEvaluationForm">
+                    
+                    <h2>Application Details</h2>
+                    
+                    <div class="grid-3">
+                        <div class="form-group">
+                            <label for="rollNumber">Your Roll Number (Auto-filled)</label>
+                            <input type="text" id="rollNumber" value="U1002025" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester">Semester of Result</label>
+                            <select id="semester" required>
+                                <option value="">Select Semester</option>
+                                <option value="4">Semester 4</option>
+                                <option value="3">Semester 3</option>
+                                <option value="2">Semester 2</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="subjectCode">Subject Code to Review</label>
+                            <input type="text" id="subjectCode" placeholder="e.g., MA402" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reason">Reason for Re-Evaluation (Detailed Explanation)</label>
+                        <textarea id="reason" placeholder="Explain why you believe the re-evaluation is necessary (e.g., discrepancy in marks, calculation error, missed answer check)..." required></textarea>
+                        <small style="color: #6c757d;">Max 500 characters.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="declaration">Declaration of Intent</label>
+                        <label style="font-weight: 400; display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" id="declaration" required style="width: auto;">
+                            I understand that the decision of the re-evaluation committee is final and binding.
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Submit Re-Evaluation Request</button>
+                </form>
+
+                <div id="revalMessage" class="message-area" style="text-align: center; margin-top: 20px;"></div>
+                
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About SRMS</a> | 
+                <a href="contact.html">Support</a> | 
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p>&copy; 2025 SRMS Project | Developed with ❤️ for College Submission</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('reEvaluationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const revalMessage = document.getElementById('revalMessage');
+            
+            // Basic Submission Simulation for Demo
+            
+            revalMessage.style.backgroundColor = '#d4edda'; 
+            revalMessage.style.border = '1px solid #c3e6cb';
+            revalMessage.style.color = '#155724';
+            revalMessage.style.padding = '15px';
+            revalMessage.style.borderRadius = '5px';
+            revalMessage.innerHTML = '✅ Request Submitted! Reference ID: RV202511001. A confirmation email has been sent. Please await the committee\'s review.';
+
+            // Reset form after submission
+            setTimeout(() => {
+                document.getElementById('reEvaluationForm').reset();
+            }, 500); 
+        });
+    </script>
+
+</body>
+</html>

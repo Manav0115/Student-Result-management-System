@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Contact Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --secondary-color: #28a745; /* Green */
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 5px 15px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+
+        .main-nav ul li a:hover,
+        .main-nav ul li .active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* Auth and Admin Buttons */
+        .btn-auth {
+            background: var(--secondary-color);
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-bottom: none !important;
+            white-space: nowrap;
+        }
+
+        .btn-admin {
+            background: var(--primary-color);
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-bottom: none !important;
+        }
+
+        .btn-admin:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        /* 3. Hero Section */
+        .contact-hero {
+            height: 35vh; 
+            background: linear-gradient(135deg, #3f51b5 0%, #1a237e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            animation: slideIn 0.8s ease-out;
+            padding-top: 20px;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 4. Main Content (Form and Info) */
+        .main-content {
+            padding: 60px 0;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-form-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+            border-top: 5px solid var(--primary-color);
+        }
+        
+        .contact-form-box h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.25);
+            outline: none;
+        }
+
+        .btn-submit {
+            display: block;
+            background: var(--secondary-color);
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+        
+        /* Contact Info Box */
+        .info-panel {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            border-left: 5px solid var(--secondary-color);
+            height: fit-content;
+        }
+
+        .info-panel h3 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .info-item p {
+            font-size: 1rem;
+            margin: 5px 0 0 0;
+        }
+        
+        .info-item strong {
+            display: block;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        /* Back to Home Button */
+        .btn-back {
+            display: inline-block;
+            background: #6c757d; 
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-back:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* 5. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* 6. Media Queries for Responsiveness */
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr; /* Stack columns */
+            }
+        }
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .main-nav ul li {
+                margin: 5px;
+            }
+            .contact-form-box, .info-panel {
+                padding: 30px;
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">SRMS - <span class="highlight">Result Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                    <li><a href="student_login.html" class="btn-auth">Login</a></li>
+                    <li><a href="student_register.html" class="btn-auth">Register</a></li>
+                    <li><a href="admin_login.html" class="btn btn-admin">Admin Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="contact-hero">
+        <h1>Get In Touch With Support</h1>
+    </section>
+
+    <main class="main-content">
+        <div class="container">
+            <a href="index.html" class="btn-back">← Back to Home Portal</a>
+            
+            <div class="contact-grid">
+                
+                <section class="contact-form-box">
+                    <h2>Send Us an Inquiry</h2>
+                    <p style="margin-bottom: 25px;">Fill out the form below for technical support or result-related questions. We aim to respond within 48 hours.</p>
+
+                    <form id="inquiryForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Your Email Address</label>
+                            <input type="email" id="email" placeholder="email@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="rollNumber">Roll Number (Optional, for result inquiries)</label>
+                            <input type="text" id="rollNumber" placeholder="U1002025">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject of Inquiry</label>
+                            <select id="subject" required>
+                                <option value="">Select Category</option>
+                                <option value="technical">Technical Issue / Website Bug</option>
+                                <option value="result">Result Discrepancy / Query</option>
+                                <option value="login">Login / Password Issue</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" placeholder="Provide detailed information about your inquiry..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">Submit Inquiry</button>
+                    </form>
+                    
+                    <div id="formMessage" class="message-area" style="text-align: center; margin-top: 20px;"></div>
+                </section>
+
+                <aside class="info-panel">
+                    <h3>Direct Contact Information</h3>
+                    <p>For urgent matters, please use the contacts below during office hours (9:00 AM - 5:00 PM).</p>
+                    
+                    <div class="info-item">
+                        <strong>Examination Controller's Office</strong>
+                        <p>Phone: +91 987-654-3210</p>
+                        <p>Email: exams@srms.edu</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Technical Support Team</strong>
+                        <p>Phone: +91 123-456-7890</p>
+                        <p>Email: support@srms.edu</p>
+                    </div>
+                    
+                    <div class="info-item" style="border-bottom: none;">
+                        <strong>Physical Address</strong>
+                        <p>SRMS Administrative Block</p>
+                        <p>College Campus Road, City Name - 123456</p>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About SRMS</a> | 
+                <a href="contact.html">Support</a> | 
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p>&copy; 2025 SRMS Project | Developed with ❤️ for College Submission</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formMessage = document.getElementById('formMessage');
+            
+            // Basic Form Submission Simulation for Demo
+            
+            formMessage.style.backgroundColor = '#d4edda'; 
+            formMessage.style.border = '1px solid #c3e6cb';
+            formMessage.style.color = '#155724';
+            formMessage.style.padding = '10px';
+            formMessage.innerHTML = 'Thank you for your message! Your inquiry has been submitted successfully.';
+
+            // Reset form after a short delay
+            setTimeout(() => {
+                document.getElementById('inquiryForm').reset();
+                formMessage.innerHTML = '';
+            }, 3000); 
+        });
+    </script>
+
+</body>
+</html>

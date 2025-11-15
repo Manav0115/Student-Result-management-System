@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --admin-primary-color: #6f42c1; /* Purple */
+            --admin-secondary-color: #007bff; /* Blue */
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 15px 30px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px; 
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* Keyframe Animation for Dashboard Load */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Keyframe for Pulse Effect (Attention Getter) */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 193, 7, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: var(--admin-primary-color);
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--admin-secondary-color);
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .admin-display {
+            color: #fff;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .btn-logout {
+            background: #dc3545; 
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.3s ease; 
+        }
+        
+        .btn-logout:hover {
+            background-color: #c82333;
+            transform: scale(1.05); /* Better animation */
+        }
+        
+        /* 3. Main Content - Dashboard Layout */
+        .main-content {
+            min-height: 85vh;
+            padding: 0; 
+            display: flex;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            flex: 0 0 250px; 
+            background: var(--dark-color); 
+            color: #fff;
+            padding-top: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 60px; 
+            height: calc(100vh - 60px); 
+            overflow-y: auto;
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .sidebar-nav ul li a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: #ccc;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease; 
+        }
+        
+        .sidebar-nav ul li a:hover,
+        .sidebar-nav ul li a.active {
+            background-color: #495057; 
+            color: #fff;
+            border-left-color: var(--admin-secondary-color);
+        }
+
+        /* Dashboard Main Area */
+        .dashboard-main {
+            flex-grow: 1;
+            padding: 30px;
+            background-color: var(--light-color);
+            /* ANIMATION: Fade in on load */
+            animation: fadeIn 0.8s ease-out; 
+        }
+        
+        .page-header {
+            color: var(--dark-color);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        /* Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Default Shadow */
+            border-top: 4px solid;
+            /* ANIMATION: Pronounced hover effect */
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .card-1 { border-top-color: var(--admin-primary-color); }
+        .card-2 { border-top-color: var(--admin-secondary-color); }
+        .card-3 { border-top-color: #28a745; } /* Green */
+        .card-4 { 
+            border-top-color: #ffc107; 
+            animation: pulse 2s infinite; /* Attention Pulse */
+        } 
+        
+        .card h4 {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 5px;
+            font-weight: 400;
+        }
+        
+        .card .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            transition: color 0.3s;
+        }
+        
+        .card:hover .value {
+            color: var(--admin-primary-color);
+        }
+
+        /* Grid for new content sections */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        /* Chart Placeholder Styling */
+        .chart-placeholder {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            grid-column: 1 / span 2; /* Spans both columns */
+            margin-bottom: 30px;
+        }
+        
+        .chart-placeholder h3 {
+            color: var(--admin-secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        /* Bar Chart Simulation */
+        .bar-chart-sim {
+            height: 250px;
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+            padding: 0 10px;
+            border-left: 2px solid #ccc;
+            border-bottom: 2px solid #ccc;
+        }
+        
+        .chart-bar {
+            width: 15%;
+            background-color: var(--admin-primary-color);
+            position: relative;
+            /* ANIMATION: Grow in effect */
+            animation: grow 1s ease-out;
+            transition: background-color 0.3s, transform 0.3s;
+            height: 0; /* Starting height for animation */
+        }
+        
+        .chart-bar:nth-child(2) { background-color: var(--admin-secondary-color); }
+        .chart-bar:nth-child(3) { background-color: #28a745; }
+        .chart-bar:nth-child(4) { background-color: #ffc107; }
+
+        .chart-bar:hover {
+            background-color: #343a40 !important;
+            transform: scale(1.05, 1);
+        }
+        
+        @keyframes grow {
+            from { height: 0; }
+            to { height: var(--final-height); }
+        }
+        
+        /* Recent Activity Log */
+        .activity-log {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .activity-log h3 {
+            color: var(--admin-primary-color);
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        
+        .log-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 0.9em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+        
+        .log-item:hover {
+            background-color: #f7f7f7;
+            padding-left: 5px;
+        }
+        
+        .log-time {
+            color: #6c757d;
+            font-size: 0.8em;
+            white-space: nowrap;
+        }
+
+        /* Pending Tasks Panel */
+        .pending-tasks {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            border-left: 5px solid #ffc107;
+        }
+
+        .pending-tasks h3 {
+            color: #ffc107;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .task-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+        
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-item strong {
+            display: block;
+            color: var(--dark-color);
+        }
+        
+        .task-link {
+            display: inline-block;
+            margin-top: 5px;
+            color: var(--admin-secondary-color);
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+        
+        .task-link:hover {
+            color: var(--admin-primary-color);
+            text-decoration: underline;
+        }
+
+        /* 4. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* 5. Media Queries for Responsiveness */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column; 
+                padding: 0;
+            }
+            .sidebar {
+                flex: 1 1 auto; 
+                height: auto; 
+                position: static;
+                padding: 0;
+            }
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                border-top: 3px solid var(--admin-secondary-color);
+            }
+            .sidebar-nav ul li a {
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .chart-placeholder {
+                grid-column: 1 / span 1;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 10px;
+            }
+            .info-cards {
+                grid-template-columns: 1fr; 
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="admin_dashboard.html">SRMS - <span class="highlight">Admin Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <span class="admin-display">Logged in as: **Exam Cell Admin**</span>
+                <a href="admin_login.html" class="btn-logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-content">
+        
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin_dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="admin_manage_students.html">Manage Students</a></li>
+                    <li><a href="admin_result_entry.html">Result Entry (New)</a></li>
+                    <li><a href="admin_result_edit.html">Result Management (Edit)</a></li>
+                    <li><a href="admin_manage_courses.html">Manage Courses</a></li>
+                    <li><a href="admin_reval_queue.html">Handle Re-Evaluations</a></li>
+                    <li><a href="admin_reports.html">Generate Reports</a></li>
+                    <li><a href="admin_settings.html">System Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="dashboard-main">
+            
+            <h1 class="page-header">Administration Dashboard</h1>
+            
+            <div class="info-cards">
+                <div class="card card-1">
+                    <h4>Total Registered Students</h4>
+                    <span class="value">1,540</span>
+                </div>
+                <div class="card card-2">
+                    <h4>Results Published (Last Session)</h4>
+                    <span class="value">24</span>
+                </div>
+                <div class="card card-3">
+                    <h4>Active Courses/Subjects</h4>
+                    <span class="value">128</span>
+                </div>
+                <div class="card card-4">
+                    <h4>Pending Re-Evaluations</h4>
+                    <span class="value" style="color: #dc3545;">5</span>
+                </div>
+            </div>
+            
+            <div class="content-grid">
+                
+                <div class="chart-placeholder">
+                    <h3>Semester Enrollment Overview (B.Tech CSE)</h3>
+                    <p style="font-size: 0.9em; color: #6c757d; margin-bottom: 10px;">Visual representation of current student strength per academic year.</p>
+                    <div class="bar-chart-sim">
+                        <div class="chart-bar" style="--final-height: 80%; height: 80%;" title="1st Year: 450 Students"></div>
+                        <div class="chart-bar" style="--final-height: 95%; height: 95%;" title="2nd Year: 520 Students"></div>
+                        <div class="chart-bar" style="--final-height: 70%; height: 70%;" title="3rd Year: 390 Students"></div>
+                        <div class="chart-bar" style="--final-height: 60%; height: 60%;" title="4th Year: 330 Students"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-around; margin-top: 10px; font-size: 0.9em;">
+                         <span>1st Year</span>
+                         <span>2nd Year</span>
+                         <span>3rd Year</span>
+                         <span>4th Year</span>
+                    </div>
+                </div>
+                
+                <div class="activity-log">
+                    <h3>Recent System Activity</h3>
+                    
+                    <div class="log-item">
+                        <span>New Result Set Added (CS401)</span>
+                        <span class="log-time">1 min ago</span>
+                    </div>
+                     <div class="log-item">
+                        <span>Student Profile Edited (U1002028)</span>
+                        <span class="log-time">15 min ago</span>
+                    </div>
+                    <div class="log-item">
+                        <span>New Re-evaluation Request (U1003001)</span>
+                        <span class="log-time">1 hour ago</span>
+                    </div>
+                    <div class="log-item">
+                        <span>System Backup Initiated</span>
+                        <span class="log-time">3 hours ago</span>
+                    </div>
+                    <div class="log-item">
+                        <span>Course MA402 updated</span>
+                        <span class="log-time">1 day ago</span>
+                    </div>
+                </div>
+                
+                <div class="pending-tasks">
+                    <h3>Priority Pending Tasks</h3>
+                    
+                    <div class="task-item">
+                        <strong>5 Re-Evaluation Requests</strong>
+                        <span>Need immediate review and processing.</span>
+                        <a href="admin_reval_queue.html" class="task-link">Go to Re-evaluation Queue →</a>
+                    </div>
+                    <div class="task-item">
+                        <strong>2 New Subject Results</strong>
+                        <span>Awaiting data entry for 6th Semester.</span>
+                        <a href="admin_result_entry.html" class="task-link">Start Result Entry →</a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="content-grid" style="margin-top: 30px;">
+                <div class="quick-actions" style="grid-column: 1 / span 2;">
+                    <h3>Quick Administrative Actions</h3>
+                    <div class="action-buttons">
+                        <a href="admin_result_entry.html" class="btn-action">Enter New Result</a>
+                        <a href="admin_manage_students.html" class="btn-action">Add New Student</a>
+                        <a href="admin_reval_queue.html" class="btn-action">Process Re-evaluations</a>
+                        <a href="admin_result_edit.html" class="btn-action">Update Existing Marks</a>
+                        <a href="admin_manage_courses.html" class="btn-action">Manage Subject Credits</a>
+                        <a href="admin_reports.html" class="btn-action">View Failure Analysis</a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 SRMS Admin Panel | Version 1.1.0 | Authorized Access Only</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Use a small timeout to ensure the CSS styles are fully loaded before applying heights
+        document.addEventListener('DOMContentLoaded', () => {
+            const chartBars = document.querySelectorAll('.chart-bar');
+            
+            // Re-apply heights after a slight delay to trigger the CSS transition/animation
+            chartBars.forEach(bar => {
+                const finalHeight = bar.style.getPropertyValue('--final-height');
+                bar.style.height = '0'; // Reset height for re-run if needed (though not necessary here)
+                
+                // Use requestAnimationFrame for performance
+                requestAnimationFrame(() => {
+                    bar.style.height = finalHeight;
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

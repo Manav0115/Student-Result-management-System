@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Student Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --secondary-color: #28a745; /* Green */
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 15px 30px rgba(0, 0, 0, 0.2); /* Heavier shadow for 'cooler' look */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 5px 15px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+
+        .main-nav ul li a:hover {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* Auth and Admin Buttons */
+        .btn-auth {
+            background: var(--secondary-color);
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-bottom: none !important;
+            white-space: nowrap;
+        }
+
+        .btn-auth.active {
+             background-color: #1e7e34;
+        }
+        
+        .btn-auth:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        .btn-admin {
+            background: var(--primary-color);
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-bottom: none !important;
+        }
+
+        .btn-admin:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        /* 3. Main Content (Login Form) - "Cooler" Look */
+        .main-content {
+            padding: 80px 0;
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Cool, deep gradient background */
+            background: linear-gradient(135deg, #1a237e 0%, #3f51b5 100%); 
+        }
+        
+        .login-container {
+            max-width: 450px;
+            width: 100%;
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-heavy);
+            border-left: 8px solid var(--secondary-color); /* Striking accent color */
+            animation: slideInDown 0.8s ease-out;
+        }
+        
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: var(--dark-color);
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.4);
+            outline: none;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn-submit {
+            background: var(--secondary-color);
+            color: #fff;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+        
+        /* Back to Home Button */
+        .btn-home {
+            text-align: center;
+            background: #6c757d; 
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-home:hover {
+            background-color: #5a6268;
+        }
+
+        .switch-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+
+        .switch-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .switch-link a:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* Utility Links */
+        .utility-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: -5px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .utility-links a {
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .utility-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* 4. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* 5. Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .main-nav ul li {
+                margin: 5px;
+            }
+            .login-container {
+                margin: 0 20px;
+                padding: 30px;
+            }
+            .main-content {
+                padding: 40px 0;
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">SRMS - <span class="highlight">Result Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="student_login.html" class="btn-auth active">Login</a></li>
+                    <li><a href="student_register.html" class="btn-auth">Register</a></li>
+                    <li><a href="admin_login.html" class="btn btn-admin">Admin Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="login-container">
+            <h2>Student Account Access</h2>
+            
+            <div id="loginMessage" class="message-area" style="text-align: center; color: green;"></div>
+
+            <form id="loginForm">
+                
+                <div class="form-group">
+                    <label for="loginId">Roll Number or Email</label>
+                    <input type="text" id="loginId" placeholder="Enter Roll Number or Email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="utility-links">
+                    <label>
+                        <input type="checkbox"> Remember Me
+                    </label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="submit" class="btn-submit">Secure Login</button>
+                    <a href="index.html" class="btn-home">← Back to Home Portal</a>
+                </div>
+            </form>
+
+            <div class="switch-link">
+                Don't have an account? <a href="student_register.html">Register Now</a>.
+            </div>
+            
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About SRMS</a> | 
+                <a href="contact.html">Support</a> | 
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p>&copy; 2025 SRMS Project | Developed with ❤️ for College Submission</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const messageArea = document.getElementById('loginMessage');
+            
+            // Basic Login Simulation for Demo
+            // In a real project, this would be an API call to authenticate credentials.
+            
+            messageArea.style.backgroundColor = '#d4edda'; 
+            messageArea.style.border = '1px solid #c3e6cb';
+            messageArea.style.color = '#155724';
+            messageArea.style.padding = '10px';
+            messageArea.style.marginBottom = '20px';
+            messageArea.innerHTML = 'Login successful! Redirecting to student dashboard...';
+
+            // Simulate successful login and redirect
+            setTimeout(() => {
+                 // We will create the student_dashboard.html next
+                 window.location.href = 'student_dashboard.html'; 
+            }, 2000); 
+        });
+    </script>
+
+</body>
+</html>

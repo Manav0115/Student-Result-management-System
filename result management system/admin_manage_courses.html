@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Manage Courses</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --admin-primary-color: #6f42c1; /* Purple */
+            --admin-secondary-color: #007bff; /* Blue */
+            --success-color: #28a745;
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px; 
+            margin: auto;
+            overflow: hidden;
+        }
+        
+        /* Keyframe Animation for Content Load */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: var(--admin-primary-color);
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--admin-secondary-color);
+        }
+
+        .main-nav {
+            display: flex; 
+            align-items: center;
+            gap: 20px; 
+        }
+
+        .admin-display {
+            color: #fff;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .btn-logout {
+            background: #dc3545; 
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            text-decoration: none;
+            white-space: nowrap;
+            /* ANIMATION */
+            transition: all 0.3s ease; 
+        }
+        
+        .btn-logout:hover {
+            background-color: #c82333;
+            transform: scale(1.05); 
+        }
+        
+        /* 3. Main Content - Dashboard Layout */
+        .main-content {
+            min-height: 85vh;
+            padding: 0; 
+            display: flex;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            flex: 0 0 250px; 
+            background: var(--dark-color); 
+            color: #fff;
+            padding-top: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 60px; 
+            height: calc(100vh - 60px); 
+            overflow-y: auto;
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .sidebar-nav ul li a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: #ccc;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            /* ANIMATION */
+            transition: all 0.3s ease; 
+        }
+        
+        .sidebar-nav ul li a:hover,
+        .sidebar-nav ul li a.active {
+            background-color: #495057; 
+            color: #fff;
+            border-left-color: var(--admin-secondary-color);
+        }
+
+        /* Dashboard Main Area */
+        .dashboard-main {
+            flex-grow: 1;
+            padding: 30px;
+            background-color: var(--light-color);
+            /* ANIMATION: Fade in on load */
+            animation: fadeIn 0.8s ease-out; 
+        }
+        
+        .page-header {
+            color: var(--dark-color);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        /* Form and Table Boxes */
+        .form-box, .table-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+            margin-bottom: 30px;
+            /* ANIMATION: Hover depth effect */
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .form-box:hover, .table-box:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-box h3, .table-box h3 {
+            color: var(--admin-primary-color);
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: flex-end;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            /* ANIMATION: Focus feedback */
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--admin-secondary-color);
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+            outline: none;
+        }
+
+        .btn-add {
+            background: var(--success-color);
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            height: 44px; /* Align with input fields */
+            /* ANIMATION */
+            transition: all 0.3s ease; 
+            width: 100%;
+        }
+        
+        .btn-add:hover {
+            background-color: #1e7e34;
+            transform: translateY(-1px);
+        }
+        
+        /* Courses Table */
+        .courses-table {
+            width: 100%;
+            min-width: 800px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        
+        .courses-table th, .courses-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95em;
+        }
+        
+        .courses-table th {
+            background-color: var(--admin-secondary-color);
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .courses-table tr {
+            /* ANIMATION: Subtle highlight on hover */
+            transition: background-color 0.2s ease; 
+        }
+        
+        .courses-table tr:hover {
+            background-color: #f5f5ff; /* Light purple tint */
+        }
+        
+        .btn-edit-course {
+            background-color: #ffc107; /* Yellow */
+            padding: 5px 10px;
+            color: var(--dark-color);
+            border: none;
+            border-radius: 3px;
+            text-decoration: none;
+            font-size: 0.85em;
+            transition: background-color 0.3s;
+            margin-right: 5px;
+        }
+        
+        .btn-delete-course {
+            background-color: #dc3545; /* Red */
+            padding: 5px 10px;
+            color: #fff;
+            border: none;
+            border-radius: 3px;
+            text-decoration: none;
+            font-size: 0.85em;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-edit-course:hover, .btn-delete-course:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        /* 4. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* 5. Media Queries for Responsiveness */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column; 
+            }
+            .sidebar {
+                flex: 1 1 auto; 
+                height: auto; 
+                position: static;
+                padding: 0;
+            }
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                border-top: 3px solid var(--admin-secondary-color);
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 10px;
+            }
+            .form-box {
+                padding: 20px;
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="admin_dashboard.html">SRMS - <span class="highlight">Admin Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <span class="admin-display">Logged in as: **Exam Cell Admin**</span>
+                <a href="admin_login.html" class="btn-logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-content">
+        
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin_dashboard.html">Dashboard</a></li>
+                    <li><a href="admin_manage_students.html">Manage Students</a></li>
+                    <li><a href="admin_result_entry.html">Result Entry (New)</a></li>
+                    <li><a href="admin_result_edit.html">Result Management (Edit)</a></li>
+                    <li><a href="admin_manage_courses.html" class="active">Manage Courses</a></li>
+                    <li><a href="admin_reval_queue.html">Handle Re-Evaluations</a></li>
+                    <li><a href="admin_reports.html">Generate Reports</a></li>
+                    <li><a href="admin_settings.html">System Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="dashboard-main">
+            
+            <h1 class="page-header">Course and Subject Management</h1>
+            
+            <div class="form-box">
+                <h3>+ Add New Course / Subject</h3>
+                
+                <form id="addCourseForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="courseName">Course Title (e.g., Operating Systems)</label>
+                            <input type="text" id="courseName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="courseCode">Subject Code (e.g., CS401)</label>
+                            <input type="text" id="courseCode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="credits">Credits</label>
+                            <input type="number" id="credits" min="1" max="5" value="4" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="program">Program / Branch</label>
+                            <select id="program" required>
+                                <option value="">Select Program</option>
+                                <option>B.Tech CSE</option>
+                                <option>B.Tech ECE</option>
+                                <option>BCA</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester">Semester</label>
+                            <select id="semester" required>
+                                <option value="">Select Semester</option>
+                                <option value="4">4</option>
+                                <option value="3">3</option>
+                                <option value="2">2</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="maxMarks">Max Total Marks</label>
+                            <input type="number" id="maxMarks" min="50" value="150" required>
+                        </div>
+                        <div class="form-group" style="grid-column: span 1; display: flex; align-items: flex-end;">
+                            <button type="submit" class="btn-add">Add Course</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="table-box">
+                <h3>Existing Courses Overview (128 Active)</h3>
+                
+                <div style="overflow-x: auto;">
+                    <table class="courses-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Course Title</th>
+                                <th>Program</th>
+                                <th>Sem</th>
+                                <th>Credits</th>
+                                <th>Max Marks</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>CS401</td>
+                                <td>Operating Systems</td>
+                                <td>B.Tech CSE</td>
+                                <td>4</td>
+                                <td>4</td>
+                                <td>150</td>
+                                <td>
+                                    <button class="btn-edit-course">Edit</button>
+                                    <button class="btn-delete-course">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>MA402</td>
+                                <td>Discrete Mathematics</td>
+                                <td>B.Tech CSE</td>
+                                <td>4</td>
+                                <td>3</td>
+                                <td>100</td>
+                                <td>
+                                    <button class="btn-edit-course">Edit</button>
+                                    <button class="btn-delete-course">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>EC305</td>
+                                <td>Digital Electronics</td>
+                                <td>B.Tech ECE</td>
+                                <td>3</td>
+                                <td>5</td>
+                                <td>150</td>
+                                <td>
+                                    <button class="btn-edit-course">Edit</button>
+                                    <button class="btn-delete-course">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>BC201</td>
+                                <td>Web Programming Basics</td>
+                                <td>BCA</td>
+                                <td>2</td>
+                                <td>4</td>
+                                <td>100</td>
+                                <td>
+                                    <button class="btn-edit-course">Edit</button>
+                                    <button class="btn-delete-course">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="text-align: center; padding-top: 20px;">
+                    <a href="#" style="color: var(--admin-primary-color); text-decoration: none; font-weight: 600;">View Full Course Catalog (Pagination) →</a>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 SRMS Admin Panel | Authorized Access Only</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('addCourseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const courseName = document.getElementById('courseName').value;
+            const courseCode = document.getElementById('courseCode').value;
+            
+            const confirmation = confirm(`Confirm adding new course: ${courseCode} - ${courseName}?`);
+            
+            if (confirmation) {
+                alert(`✅ Course '${courseCode}' added successfully!`);
+                this.reset();
+            }
+        });
+        
+        document.querySelectorAll('.btn-delete-course').forEach(button => {
+            button.addEventListener('click', function() {
+                const row = this.closest('tr');
+                const courseCode = row.cells[0].textContent;
+                
+                const confirmation = confirm(`Are you sure you want to permanently DELETE the course ${courseCode}? This cannot be undone.`);
+                
+                if (confirmation) {
+                    // Simulate deletion
+                    row.remove();
+                    alert(`Course ${courseCode} deleted.`);
+                }
+            });
+        });
+        
+        document.querySelectorAll('.btn-edit-course').forEach(button => {
+            button.addEventListener('click', function() {
+                alert("Simulating edit action: A modal/form would typically open here to modify the course details.");
+            });
+        });
+    </script>
+
+</body>
+</html>

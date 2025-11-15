@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Admin Panel Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables (Adjusted Colors for Admin Focus) */
+        :root {
+            --admin-primary-color: #6f42c1; /* Purple - Strong Admin Focus */
+            --admin-secondary-color: #007bff; /* Blue */
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-heavy: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background: linear-gradient(135deg, var(--admin-primary-color), #212529); /* Dark, serious background */
+            color: var(--light-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 2. Header and Navigation (Minimal for Login Page) */
+        .main-header {
+            background: rgba(255, 255, 255, 0.05);
+            width: 100%;
+            position: fixed;
+            top: 0;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .logo a {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--admin-secondary-color);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            padding: 5px 15px;
+            transition: color 0.3s;
+        }
+        
+        /* Student Portal Link */
+        .btn-portal {
+            background: var(--admin-secondary-color);
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+            white-space: nowrap;
+        }
+        
+        .btn-portal:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        /* 3. Login Container */
+        .login-container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-heavy);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            margin: 100px auto 30px auto;
+        }
+
+        .login-container h1 {
+            color: var(--admin-primary-color);
+            margin-bottom: 5px;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .login-container p {
+            color: #6c757d;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            color: var(--dark-color);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--admin-primary-color);
+            box-shadow: 0 0 5px rgba(111, 66, 193, 0.3);
+            outline: none;
+        }
+
+        .btn-login {
+            background: var(--admin-primary-color);
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background-color: #5a359d;
+            transform: translateY(-2px);
+        }
+        
+        .error-message {
+            color: #dc3545;
+            margin-top: 15px;
+            font-weight: 600;
+            display: none;
+        }
+        
+        /* 4. Footer */
+        .main-footer {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            color: #ccc;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            position: fixed;
+            bottom: 0;
+        }
+        
+        /* 5. Media Queries */
+        @media (max-width: 600px) {
+             .login-container {
+                padding: 30px;
+             }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">SRMS - <span class="highlight">Admin Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="btn-portal">← Back to Student Portal</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="login-container">
+        <h1>Admin Login</h1>
+        <p>Use your credentials to access the Student Result Management Panel.</p>
+
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label for="adminId">Admin ID (or Email)</label>
+                <input type="text" id="adminId" placeholder="e.g., admin_exam_cell" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn-login">Secure Login</button>
+            <p class="error-message" id="loginError">Invalid Admin ID or Password. Please try again.</p>
+        </form>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 SRMS Admin Panel | Authorized Access Only</p>
+    </footer>
+
+    <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const adminId = document.getElementById('adminId').value;
+            const password = document.getElementById('password').value;
+            const loginError = document.getElementById('loginError');
+
+            // --- ADMIN LOGIN SIMULATION ---
+            // Example credentials: ID: admin | Pass: 123
+            if (adminId === 'admin' && password === '123') {
+                loginError.style.display = 'none';
+                alert('Login Successful! Redirecting to Admin Dashboard...');
+                // Redirect to the Admin Dashboard page
+                window.location.href = 'admin_dashboard.html'; 
+            } else {
+                loginError.style.display = 'block';
+                // Clear password field for security
+                document.getElementById('password').value = '';
+            }
+        });
+    </script>
+
+</body>
+</html>

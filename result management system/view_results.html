@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Detailed Semester Results</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --secondary-color: #28a745; /* Green */
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 5px 15px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        
+        /* Logout Button Style */
+        .btn-logout {
+            background: #dc3545; 
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 20px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-bottom: none !important;
+            white-space: nowrap;
+        }
+        
+        .btn-logout:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        /* 3. Main Content - Dashboard Layout */
+        .main-content {
+            min-height: 80vh;
+            padding: 40px 0;
+            display: flex;
+            gap: 30px; 
+        }
+        
+        /* Sidebar Styling (Copied from Dashboard) */
+        .sidebar {
+            flex: 0 0 250px; 
+            background: #fff;
+            padding: 20px 0;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+            height: fit-content;
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .sidebar h3 {
+            padding: 0 20px 15px 20px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            color: var(--primary-color);
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .sidebar-nav ul li a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            transition: background-color 0.3s, color 0.3s;
+            font-weight: 500;
+        }
+        
+        .sidebar-nav ul li a:hover,
+        .sidebar-nav ul li a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-radius: 0 5px 5px 0;
+        }
+
+        /* Dashboard Main Area */
+        .dashboard-main {
+            flex-grow: 1;
+        }
+        
+        /* Back to Dashboard Link - Active on Sub-Pages */
+        .btn-back-dashboard {
+            display: inline-block;
+            background: #6c757d; 
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 25px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-back-dashboard:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .page-header {
+            color: var(--dark-color);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Semester Selection/Filter Area */
+        .filter-section {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .filter-section label {
+            font-weight: 600;
+        }
+
+        .filter-section select {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            min-width: 150px;
+        }
+        
+        .btn-filter {
+            background: var(--secondary-color);
+            color: #fff;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-filter:hover {
+            background-color: #1e7e34;
+        }
+
+        /* Results Table Styling */
+        .results-table-container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .results-table-container h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        
+        .results-table th, .results-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .results-table th {
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        
+        .results-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .status-fail {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        
+        .status-pass {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+
+        /* 4. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* 5. Media Queries for Responsiveness */
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column; 
+            }
+            .sidebar {
+                flex: 1 1 auto; 
+                border-right: none;
+                border-bottom: 3px solid var(--primary-color);
+            }
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-section select, .btn-filter {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .results-table, .results-table thead, .results-table tbody, .results-table th, .results-table td, .results-table tr { 
+                display: block; /* Make table responsive */
+            }
+            .results-table thead tr { 
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            .results-table td { 
+                border: none;
+                border-bottom: 1px solid #eee; 
+                position: relative;
+                padding-left: 50%; 
+                text-align: right;
+            }
+            .results-table td:before { 
+                content: attr(data-label);
+                position: absolute;
+                left: 6px;
+                width: 45%; 
+                padding-right: 10px; 
+                white-space: nowrap;
+                text-align: left;
+                font-weight: 600;
+                color: var(--primary-color);
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">SRMS - <span class="highlight">Result Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="index.html" class="btn-logout">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        
+        <aside class="sidebar">
+            <h3>Student Menu</h3>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="student_dashboard.html">Dashboard</a></li>
+                    <li><a href="view_results.html" class="active">View Detailed Results</a></li>
+                    <li><a href="transcript.html">Academic Transcript</a></li>
+                    <li><a href="re_evaluation.html">Re-Evaluation Request</a></li>
+                    <li><a href="student_profile.html">Student Profile</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="dashboard-main">
+            
+            <a href="student_dashboard.html" class="btn-back-dashboard">← Back to Dashboard</a>
+            
+            <h1 class="page-header">Detailed Semester Results</h1>
+            
+            <div class="filter-section">
+                <label for="semesterSelect">Select Academic Semester:</label>
+                <select id="semesterSelect">
+                    <option value="4">Semester 4 (Latest)</option>
+                    <option value="3">Semester 3</option>
+                    <option value="2">Semester 2</option>
+                    <option value="1">Semester 1</option>
+                </select>
+                <button class="btn-filter">View Results</button>
+            </div>
+            
+            <div class="results-table-container">
+                <h3>Result for Semester 4 (B.Tech - Computer Science)</h3>
+                <p style="margin-bottom: 20px;">**SGPA: 8.92** | Status: PASS</p>
+                
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Subject Code</th>
+                            <th>Subject Name</th>
+                            <th>Credits</th>
+                            <th>Internal (40)</th>
+                            <th>External (60)</th>
+                            <th>Total (100)</th>
+                            <th>Grade Point</th>
+                            <th>Grade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Subject Code">CS401</td>
+                            <td data-label="Subject Name">Operating Systems</td>
+                            <td data-label="Credits">4</td>
+                            <td data-label="Internal (40)">38</td>
+                            <td data-label="External (60)">52</td>
+                            <td data-label="Total (100)">90</td>
+                            <td data-label="Grade Point">10</td>
+                            <td data-label="Grade">O</td>
+                            <td data-label="Status" class="status-pass">PASS</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Subject Code">MA402</td>
+                            <td data-label="Subject Name">Discrete Mathematics</td>
+                            <td data-label="Credits">3</td>
+                            <td data-label="Internal (40)">30</td>
+                            <td data-label="External (60)">40</td>
+                            <td data-label="Total (100)">70</td>
+                            <td data-label="Grade Point">8</td>
+                            <td data-label="Grade">A</td>
+                            <td data-label="Status" class="status-pass">PASS</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Subject Code">CS403</td>
+                            <td data-label="Subject Name">Database Management</td>
+                            <td data-label="Credits">4</td>
+                            <td data-label="Internal (40)">35</td>
+                            <td data-label="External (60)">48</td>
+                            <td data-label="Total (100)">83</td>
+                            <td data-label="Grade Point">9</td>
+                            <td data-label="Grade">A+</td>
+                            <td data-label="Status" class="status-pass">PASS</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Subject Code">EE404</td>
+                            <td data-label="Subject Name">Digital Logic Design</td>
+                            <td data-label="Credits">3</td>
+                            <td data-label="Internal (40)">25</td>
+                            <td data-label="External (60)">32</td>
+                            <td data-label="Total (100)">57</td>
+                            <td data-label="Grade Point">6</td>
+                            <td data-label="Grade">B</td>
+                            <td data-label="Status" class="status-pass">PASS</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Subject Code">HS405</td>
+                            <td data-label="Subject Name">Professional Ethics</td>
+                            <td data-label="Credits">2</td>
+                            <td data-label="Internal (40)">37</td>
+                            <td data-label="External (60)">45</td>
+                            <td data-label="Total (100)">82</td>
+                            <td data-label="Grade Point">9</td>
+                            <td data-label="Grade">A+</td>
+                            <td data-label="Status" class="status-pass">PASS</td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About SRMS</a> | 
+                <a href="contact.html">Support</a> | 
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p>&copy; 2025 SRMS Project | Developed with ❤️ for College Submission</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

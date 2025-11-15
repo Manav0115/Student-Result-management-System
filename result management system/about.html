@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - About Our Project & System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --secondary-color: #28a745; /* Green */
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .main-nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 5px 15px;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+
+        .main-nav ul li a:hover,
+        .main-nav ul li .active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* Auth and Admin Buttons */
+        .btn-auth {
+            background: var(--secondary-color);
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-bottom: none !important;
+            white-space: nowrap;
+        }
+
+        .btn-admin {
+            background: var(--primary-color);
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            margin-left: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-bottom: none !important;
+        }
+
+        .btn-admin:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        /* 3. Hero Section for About Page */
+        .about-hero {
+            height: 40vh; /* Shorter height than homepage hero */
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-image-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Cool, professional image effect */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), url('https://picsum.photos/1200/400?random=2'); 
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            z-index: 2;
+            padding-top: 50px; /* Space for sticky header */
+            animation: fadeIn 1s forwards;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 4. Main Content (Explanatory Sections) */
+        .main-content {
+            padding: 60px 0;
+        }
+
+        .section-box {
+            background: #fff;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .section-box h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 2rem;
+            border-bottom: 2px solid var(--light-color);
+            padding-bottom: 5px;
+        }
+        
+        .section-box p {
+            margin-bottom: 15px;
+        }
+        
+        /* Grading Table Styling */
+        .grading-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .grading-table th, .grading-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+        
+        .grading-table th {
+            background-color: var(--dark-color);
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .grading-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .grading-table tr:hover {
+            background-color: #ddd;
+        }
+        
+        .grid-2-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        /* Back to Dashboard/Home Button */
+        .btn-back {
+            display: inline-block;
+            background: #6c757d; 
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-back:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* 5. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* 6. Media Queries for Responsiveness */
+        @media (max-width: 900px) {
+            .grid-2-sections {
+                grid-template-columns: 1fr; /* Stack sections */
+            }
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .main-nav ul li {
+                margin: 5px;
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">SRMS - <span class="highlight">Result Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link active">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="student_login.html" class="btn-auth">Login</a></li>
+                    <li><a href="student_register.html" class="btn-auth">Register</a></li>
+                    <li><a href="admin_login.html" class="btn btn-admin">Admin Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="about-hero">
+        <div class="hero-image-placeholder">
+            
+        </div>
+        <h1>Our Vision: Transparency in Education</h1>
+    </section>
+
+    <main class="main-content">
+        <div class="container">
+            <a href="index.html" class="btn-back">← Back to Home Portal</a>
+            
+            <section class="section-box">
+                <h2>About the Student Result Management System (SRMS)</h2>
+                <p>The SRMS project is developed as a comprehensive solution for managing and disseminating academic results securely and efficiently. This platform is a core component of the final-year **College Project (HTML, CSS, JavaScript)** aimed at demonstrating practical skills in front-end development, data structure simulation, and user experience design.</p>
+                <p>Our primary goal is to provide a single, accessible source for students to view their semester results, historical academic records, and track their overall performance using modern web standards.</p>
+            </section>
+            
+            <div class="grid-2-sections">
+                <section class="section-box" style="border-left-color: var(--secondary-color);">
+                    <h2>Grading and Evaluation System</h2>
+                    <p>The university follows a standardized **10-Point Grade System**. The final grade awarded in each subject is calculated based on a combination of internal assessments (30%) and the end-of-semester examination (70%).</p>
+                    
+                    <table class="grading-table">
+                        <thead>
+                            <tr>
+                                <th>Grade</th>
+                                <th>Grade Point (GP)</th>
+                                <th>Percentage Range</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>O (Outstanding)</td><td>10</td><td>90% - 100%</td></tr>
+                            <tr><td>A+ (Excellent)</td><td>9</td><td>80% - 89%</td></tr>
+                            <tr><td>A (Very Good)</td><td>8</td><td>70% - 79%</td></tr>
+                            <tr><td>B+ (Good)</td><td>7</td><td>60% - 69%</td></tr>
+                            <tr><td>B (Above Average)</td><td>6</td><td>50% - 59%</td></tr>
+                            <tr><td>C (Average/Pass)</td><td>5</td><td>40% - 49%</td></tr>
+                            <tr><td>F (Fail)</td><td>0</td><td>Below 40%</td></tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 15px; font-size: 0.9em;">**Note:** The Semester Grade Point Average (SGPA) and Cumulative Grade Point Average (CGPA) are calculated based on these Grade Points.</p>
+                </section>
+
+                <section class="section-box" style="border-left-color: #ffc107;">
+                    <h2>Academic Rules and Policies</h2>
+                    <p><strong>Re-evaluation Policy:</strong> Students dissatisfied with their results may apply for re-evaluation within 15 days of the result declaration. The application must be submitted through the student dashboard after logging in.</p>
+                    <p><strong>Attendance Requirement:</strong> A minimum of 75% attendance in each course is mandatory to be eligible for the end-of-semester examination. Students with attendance below this threshold may be detained.</p>
+                    <p><strong>Passing Criteria:</strong> A student must obtain a minimum of 40% marks in each subject (including internal and external components combined) to be considered 'Pass' in that course.</p>
+                    <p><strong>Data Security:</strong> All personal and academic data is encrypted and stored securely. We adhere strictly to data privacy guidelines. Access to personalized results requires authentication via Roll Number and Password.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About SRMS</a> | 
+                <a href="contact.html">Support</a> | 
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p>&copy; 2025 SRMS Project | Developed with ❤️ for College Submission</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

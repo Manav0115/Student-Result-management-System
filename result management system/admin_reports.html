@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Generate Reports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Global Reset and Variables */
+        :root {
+            --admin-primary-color: #6f42c1; /* Purple */
+            --admin-secondary-color: #007bff; /* Blue */
+            --success-color: #28a745;
+            --info-color: #17a2b8;
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --font-family: 'Poppins', sans-serif;
+            --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px; 
+            margin: auto;
+            overflow: hidden;
+        }
+        
+        /* Keyframe Animation for Content Load */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 2. Header and Navigation */
+        .main-header {
+            background: var(--admin-primary-color);
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: var(--admin-secondary-color);
+        }
+
+        .main-nav {
+            display: flex; 
+            align-items: center;
+            gap: 20px; 
+        }
+
+        .admin-display {
+            color: #fff;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .btn-logout {
+            background: #dc3545; 
+            color: #fff !important;
+            padding: 8px 15px !important;
+            border-radius: 5px;
+            text-decoration: none;
+            white-space: nowrap;
+            /* ANIMATION */
+            transition: all 0.3s ease; 
+        }
+        
+        .btn-logout:hover {
+            background-color: #c82333;
+            transform: scale(1.05); 
+        }
+        
+        /* 3. Main Content - Dashboard Layout */
+        .main-content {
+            min-height: 85vh;
+            padding: 0; 
+            display: flex;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            flex: 0 0 250px; 
+            background: var(--dark-color); 
+            color: #fff;
+            padding-top: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 60px; 
+            height: calc(100vh - 60px); 
+            overflow-y: auto;
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .sidebar-nav ul li a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: #ccc;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            /* ANIMATION */
+            transition: all 0.3s ease; 
+        }
+        
+        .sidebar-nav ul li a:hover,
+        .sidebar-nav ul li a.active {
+            background-color: #495057; 
+            color: #fff;
+            border-left-color: var(--admin-secondary-color);
+        }
+
+        /* Dashboard Main Area */
+        .dashboard-main {
+            flex-grow: 1;
+            padding: 30px;
+            background-color: var(--light-color);
+            /* ANIMATION: Fade in on load */
+            animation: fadeIn 0.8s ease-out; 
+        }
+        
+        .page-header {
+            color: var(--dark-color);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        /* Report Controls Box */
+        .controls-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+            margin-bottom: 30px;
+            transition: box-shadow 0.3s ease;
+            border-left: 5px solid var(--info-color); /* Highlight the focus area */
+        }
+        
+        .controls-box:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .controls-box h3 {
+            color: var(--info-color);
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Report Selection and Criteria Forms */
+        .report-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px 0;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group select:focus, .form-group input:focus {
+            border-color: var(--admin-secondary-color);
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+            outline: none;
+        }
+
+        .btn-generate {
+            background: var(--admin-secondary-color);
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            width: 100%;
+            /* ANIMATION */
+            transition: all 0.3s ease; 
+        }
+        
+        .btn-generate:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 123, 255, 0.3);
+        }
+
+        /* Report Preview Section */
+        .preview-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            border: 1px dashed #ccc;
+            min-height: 250px;
+        }
+        
+        .preview-box h4 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .placeholder-text {
+            text-align: center;
+            color: #999;
+            padding: 50px 0;
+            font-style: italic;
+        }
+        
+        .report-summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dotted #eee;
+        }
+
+        /* Download Buttons */
+        .download-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+        
+        .btn-download {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-pdf {
+            background-color: #dc3545; /* Red */
+            color: #fff;
+        }
+        
+        .btn-excel {
+            background-color: var(--success-color); /* Green */
+            color: #fff;
+        }
+        
+        .btn-pdf:hover { background-color: #c82333; }
+        .btn-excel:hover { background-color: #1e7e34; }
+
+        /* 4. Footer */
+        .main-footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* 5. Media Queries for Responsiveness */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column; 
+            }
+            .sidebar {
+                flex: 1 1 auto; 
+                height: auto; 
+                position: static;
+                padding: 0;
+            }
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                border-top: 3px solid var(--admin-secondary-color);
+            }
+            .report-selection-grid, .criteria-grid, .download-actions {
+                grid-template-columns: 1fr;
+            }
+            .criteria-grid {
+                 /* Override 3 column layout on small screens */
+                 display: flex;
+                 flex-direction: column;
+            }
+            .btn-generate {
+                margin-top: 10px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .main-nav {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 10px;
+            }
+        }
+
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="admin_dashboard.html">SRMS - <span class="highlight">Admin Portal</span></a>
+            </div>
+            <nav class="main-nav">
+                <span class="admin-display">Logged in as: **Exam Cell Admin**</span>
+                <a href="admin_login.html" class="btn-logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-content">
+        
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin_dashboard.html">Dashboard</a></li>
+                    <li><a href="admin_manage_students.html">Manage Students</a></li>
+                    <li><a href="admin_result_entry.html">Result Entry (New)</a></li>
+                    <li><a href="admin_result_edit.html">Result Management (Edit)</a></li>
+                    <li><a href="admin_manage_courses.html">Manage Courses</a></li>
+                    <li><a href="admin_reval_queue.html">Handle Re-Evaluations</a></li>
+                    <li><a href="admin_reports.html" class="active">Generate Reports</a></li>
+                    <li><a href="admin_settings.html">System Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="dashboard-main">
+            
+            <h1 class="page-header">Result Analysis and Reporting</h1>
+            
+            <div class="controls-box">
+                <h3>Select Report Type and Criteria</h3>
+                
+                <form id="reportForm">
+                    <div class="report-selection-grid">
+                        <div class="form-group">
+                            <label for="reportType">Choose Report Type</label>
+                            <select id="reportType" required>
+                                <option value="">Select a Report</option>
+                                <option value="performance">Comprehensive Student Performance</option>
+                                <option value="failure">Subject-wise Failure Analysis</option>
+                                <option value="grade_dist">Grade Distribution Summary</option>
+                                <option value="reval_audit">Re-evaluation Audit List</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="program">Program / Branch</label>
+                            <select id="program" required>
+                                <option value="">Select Program</option>
+                                <option>B.Tech CSE</option>
+                                <option>B.Tech ECE</option>
+                                <option>BCA</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester">Semester</label>
+                            <select id="semester" required>
+                                <option value="">Select Semester</option>
+                                <option value="4">4th Semester</option>
+                                <option value="3">3rd Semester</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="criteria-grid">
+                         <div class="form-group">
+                            <label for="subjectFilter">Filter by Specific Subject (Optional)</label>
+                            <input type="text" id="subjectFilter" placeholder="e.g., CS401">
+                        </div>
+                        <div class="form-group">
+                            <label for="minGPA">Minimum GPA/CGPA (Optional)</label>
+                            <input type="number" id="minGPA" step="0.1" min="0" max="10" placeholder="e.g., 7.5">
+                        </div>
+                         <div class="form-group" style="align-self: flex-end;">
+                            <button type="button" class="btn-generate" onclick="generateReport()">Generate Report</button>
+                        </div>
+                    </div>
+                    
+                </form>
+            </div>
+            
+            <div class="controls-box">
+                <h3 style="color: var(--admin-primary-color);">Report Preview: <span id="reportTitle">...</span></h3>
+                
+                <div class="preview-box">
+                    <div id="reportContent" class="placeholder-text">
+                        Select criteria and click "Generate Report" to see a summary here.
+                    </div>
+                </div>
+                
+                <div class="download-actions" id="downloadButtons" style="display: none;">
+                    <button class="btn-download btn-pdf">↓ Download as PDF</button>
+                    <button class="btn-download btn-excel">↓ Export to Excel (CSV)</button>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 SRMS Admin Panel | Authorized Access Only</p>
+        </div>
+    </footer>
+    
+    <script>
+        function generateReport() {
+            const type = document.getElementById('reportType').value;
+            const program = document.getElementById('program').value;
+            const semester = document.getElementById('semester').value;
+            const contentDiv = document.getElementById('reportContent');
+            const titleSpan = document.getElementById('reportTitle');
+            const downloadBtns = document.getElementById('downloadButtons');
+
+            if (!type || !program || !semester) {
+                alert("Please select Report Type, Program, and Semester.");
+                return;
+            }
+            
+            // Simulation of Report Generation
+            let reportTitle = "";
+            let reportSummary = "";
+
+            switch (type) {
+                case 'performance':
+                    reportTitle = `Comprehensive Student Performance for ${program}, Sem ${semester}`;
+                    reportSummary = `
+                        <div class="report-summary-item"><strong>Total Students Examined:</strong> <span>520</span></div>
+                        <div class="report-summary-item"><strong>Pass Percentage:</strong> <span>91.2%</span></div>
+                        <div class="report-summary-item"><strong>Average CGPA:</strong> <span>7.85</span></div>
+                        <div class="report-summary-item"><strong>Highest Marks (Subject):</strong> <span>98/100 (MA402)</span></div>
+                        <p style="margin-top: 20px; color: var(--success-color); font-weight: 600;">Details: This report includes individual student marks and cumulative GPA/CGPA figures.</p>
+                    `;
+                    break;
+                case 'failure':
+                    reportTitle = `Failure Analysis for ${program}, Sem ${semester}`;
+                    reportSummary = `
+                        <div class="report-summary-item"><strong>Total Failures:</strong> <span>46 Students</span></div>
+                        <div class="report-summary-item"><strong>Most Failed Subject:</strong> <span style="color: #dc3545;">CS401 (15 Failures)</span></div>
+                        <div class="report-summary-item"><strong>Failure Rate:</strong> <span>8.8%</span></div>
+                        <p style="margin-top: 20px; color: var(--dark-color);">Details: Lists students who failed one or more subjects, with subject and failure type (internal/external).</p>
+                    `;
+                    break;
+                case 'grade_dist':
+                    reportTitle = `Grade Distribution Summary for ${program}, Sem ${semester}`;
+                    reportSummary = `
+                        <div class="report-summary-item"><strong>Grade 'A' (90+ Marks):</strong> <span>21%</span></div>
+                        <div class="report-summary-item"><strong>Grade 'B' (80-89 Marks):</strong> <span>35%</span></div>
+                        <div class="report-summary-item"><strong>Grade 'C' (70-79 Marks):</strong> <span>28%</span></div>
+                        <div class="report-summary-item"><strong>Grade 'D' (50-69 Marks):</strong> <span>11%</span></div>
+                        <div class="report-summary-item"><strong>Grade 'F' (Below 50):</strong> <span>5%</span></div>
+                        <p style="margin-top: 20px; color: var(--info-color);">Details: Bar chart visualization (simulated) of grade counts per subject is available in the exported file.</p>
+                    `;
+                    break;
+                case 'reval_audit':
+                    reportTitle = `Re-evaluation Audit for ${program}, Sem ${semester}`;
+                    reportSummary = `
+                        <div class="report-summary-item"><strong>Total Reval Requests:</strong> <span>12</span></div>
+                        <div class="report-summary-item"><strong>Requests Approved:</strong> <span>8</span></div>
+                        <div class="report-summary-item"><strong>Marks Changed Post-Reval:</strong> <span style="color: var(--danger-color);">4 Cases</span></div>
+                        <p style="margin-top: 20px; color: var(--dark-color);">Details: Lists original vs. final marks for all re-evaluated cases, including date of final change.</p>
+                    `;
+                    break;
+                default:
+                    reportTitle = "Report Selection Error";
+                    reportSummary = "<p class='placeholder-text'>Invalid report type selected.</p>";
+                    downloadBtns.style.display = 'none';
+                    return;
+            }
+            
+            titleSpan.textContent = reportTitle;
+            contentDiv.innerHTML = reportSummary;
+            downloadBtns.style.display = 'flex'; // Show download buttons
+            
+            alert(`Report '${reportTitle}' generated successfully. Scroll down for preview.`);
+        }
+        
+        document.getElementById('reportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            generateReport();
+        });
+        
+        // Simulating download action
+        document.getElementById('downloadButtons').addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-download')) {
+                const format = e.target.textContent.includes('PDF') ? 'PDF' : 'Excel CSV';
+                const reportName = document.getElementById('reportTitle').textContent;
+                alert(`Preparing to download report: "${reportName}" as ${format}... (Simulated Download Complete)`);
+            }
+        });
+    </script>
+
+</body>
+</html>
